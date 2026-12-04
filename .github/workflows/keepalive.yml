@@ -1,0 +1,18 @@
+name: Keepalive
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # 每周一跑一次即可
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: gautamajay52/tmp-gitkeep@v1
+        with:
+          git_to_push: true
